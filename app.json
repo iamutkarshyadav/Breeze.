@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Breeze.",
+    "slug": "breeze-food",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "breeze",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "backgroundColor": "#F8F6F1",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.breeze.food",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Breeze. uses your location to drop your delivery pin and show nearby kitchens."
+      }
+    },
+    "android": {
+      "package": "com.breeze.food",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#F8F6F1"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Breeze. uses your location to drop your delivery pin and show nearby kitchens."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F8F6F1",
+          "resizeMode": "contain"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
