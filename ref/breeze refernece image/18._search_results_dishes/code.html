@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>18. Search Results — Dishes — Breeze.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted': '#52525B',
+        'outline': '#E5E2DA',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'light-primary': '#FF5500',
+        'light-on-primary': '#111111',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-tint': '#ECFDF5',
+        'light-tertiary': '#FFC700',
+        'light-on-tertiary': '#111111',
+        'light-surface': '#F8F6F1',
+        'light-on-surface': '#111111',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'header-h': '56px',
+        'bottom-nav-h': '64px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'price': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['44px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'price-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top 56px Search Header -->
+    <header class="sticky top-0 z-30 h-header-h bg-light-surface-container border-b border-outline px-page-margin flex items-center gap-gutter-sm">
+      <a href="#search" aria-label="Back" class="w-9 h-9 rounded-full border border-outline inline-flex items-center justify-center text-light-on-surface shrink-0">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+      <label class="flex-1 flex items-center gap-2 bg-light-surface border border-outline rounded-full px-3.5 h-10">
+        <span class="sr-only">Search</span>
+        <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">search</span>
+        <input type="search" value="Biryani" class="w-full bg-transparent border-0 p-0 text-body-md text-light-on-surface focus:ring-0">
+      </label>
+      <a href="#filters" aria-label="Filters" class="w-9 h-9 rounded-full border border-outline inline-flex items-center justify-center text-light-on-surface shrink-0">
+        <span class="material-symbols-outlined text-[18px]">tune</span>
+      </a>
+    </header>
+
+    <!-- 2-Tab Underline Bar + Compact Filter Pills -->
+    <div class="bg-light-surface-container border-b border-outline px-page-margin">
+      <div role="tablist" class="flex gap-gutter-xl">
+        <button role="tab" aria-selected="true" class="py-3 border-b-2 border-light-primary text-light-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Dishes</span>
+        </button>
+        <button role="tab" aria-selected="false" class="py-3 border-b-2 border-transparent text-light-on-surface-variant font-label text-label-lg">
+          <span data-design-text-token="label-lg">Kitchens</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="px-page-margin pt-gutter-md flex items-center gap-gutter-sm overflow-x-auto">
+      <button type="button" class="px-3 py-1.5 rounded-full bg-ink text-on-ink font-label text-label-sm whitespace-nowrap">Under ₹99</button>
+      <button type="button" class="px-3 py-1.5 rounded-full bg-light-surface-container border border-outline text-light-on-surface font-label text-label-sm whitespace-nowrap">Pure Veg</button>
+      <button type="button" class="px-3 py-1.5 rounded-full bg-light-surface-container border border-outline text-light-on-surface font-label text-label-sm whitespace-nowrap">Fastest</button>
+    </div>
+
+    <!-- Perfected 2-Column Dish Grid -->
+    <main class="px-page-margin pt-gutter-md">
+      <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article class="bg-light-surface-container border border-ink rounded-lg overflow-hidden flex flex-col h-full">
+          <div class="relative aspect-[4/3] bg-light-surface overflow-hidden">
+            <img src="images/image_1.png" alt="Mini Chicken Dum Biryani" class="w-full h-full object-cover">
+            <div class="absolute bottom-2 right-2 bg-ink text-on-ink rounded-full h-9 px-2.5 inline-flex items-center gap-2">
+              <button type="button" aria-label="Decrease quantity" class="text-[16px] font-bold leading-none">-</button>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">1</span>
+              <button type="button" aria-label="Increase quantity" class="text-[16px] font-bold leading-none">+</button>
+            </div>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-1 flex-1">
+            <div class="flex items-baseline gap-1.5">
+              <span data-design-text-token="price-md" class="font-price text-price-md tabular-nums text-light-secondary">₹99</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-muted line-through">₹210</span>
+            </div>
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface truncate">Mini Chicken Dum Biryani</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-variant truncate">Nagarjuna Spice · Elsewhere ₹220</p>
+          </div>
+        </article>
+
+        <article class="bg-light-surface-container border border-outline rounded-lg overflow-hidden flex flex-col h-full">
+          <div class="relative aspect-[4/3] bg-light-surface overflow-hidden">
+            <img src="images/image_2.png" alt="Hyderabadi Chicken Biryani" class="w-full h-full object-cover">
+            <button type="button" aria-label="Add Hyderabadi Chicken Biryani" class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]">add</span>
+            </button>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-1 flex-1">
+            <div class="flex items-baseline gap-1.5">
+              <span data-design-text-token="price-md" class="font-price text-price-md tabular-nums text-light-secondary">₹160</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-muted line-through">₹295</span>
+            </div>
+            <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface truncate">Hyderabadi Chicken Biryani</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-variant truncate">Meghana Kitchen · Elsewhere ₹330</p>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

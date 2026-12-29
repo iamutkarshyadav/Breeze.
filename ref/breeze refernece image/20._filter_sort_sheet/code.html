@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20. Filter &amp; Sort Sheet — Breeze.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted': '#52525B',
+        'outline': '#E5E2DA',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'light-primary': '#FF5500',
+        'light-on-primary': '#111111',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-tint': '#ECFDF5',
+        'light-tertiary': '#FFC700',
+        'light-on-tertiary': '#111111',
+        'light-surface': '#F8F6F1',
+        'light-on-surface': '#111111',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'header-h': '56px',
+        'bottom-nav-h': '64px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'price': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['44px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'price-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-ink/40 text-light-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <section class="bg-light-surface-container border-t border-outline rounded-t-xl px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex items-center justify-between pb-gutter-md border-b border-outline">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Filter &amp; Sort</h1>
+        <button type="button" aria-label="Close" class="w-9 h-9 rounded-full border border-outline inline-flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+
+      <!-- Sort By -->
+      <div class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">Sort by</h2>
+        <div class="divide-y divide-outline border border-outline rounded-lg px-gutter-md">
+          <label class="py-gutter-md flex items-center justify-between cursor-pointer">
+            <span data-design-text-token="body-md" class="font-body text-body-md font-semibold text-light-on-surface">Lowest Total</span>
+            <input type="radio" name="sort" checked class="text-light-primary focus:ring-0 border-ink">
+          </label>
+          <label class="py-gutter-md flex items-center justify-between cursor-pointer">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Quickest</span>
+            <input type="radio" name="sort" class="text-light-primary focus:ring-0 border-ink">
+          </label>
+          <label class="py-gutter-md flex items-center justify-between cursor-pointer">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Closest</span>
+            <input type="radio" name="sort" class="text-light-primary focus:ring-0 border-ink">
+          </label>
+        </div>
+      </div>
+
+      <!-- Spend Cap -->
+      <div class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">Spend cap</h2>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="px-3.5 py-2 rounded-full border border-outline bg-light-surface font-label text-label-sm tabular-nums text-light-on-surface">₹30</button>
+          <button type="button" class="px-3.5 py-2 rounded-full border border-outline bg-light-surface font-label text-label-sm tabular-nums text-light-on-surface">₹50</button>
+          <button type="button" class="px-3.5 py-2 rounded-full border border-ink bg-ink text-on-ink font-label text-label-sm tabular-nums">₹99</button>
+          <button type="button" class="px-3.5 py-2 rounded-full border border-outline bg-light-surface font-label text-label-sm tabular-nums text-light-on-surface">₹150</button>
+          <button type="button" class="px-3.5 py-2 rounded-full border border-outline bg-light-surface font-label text-label-sm tabular-nums text-light-on-surface">₹250</button>
+        </div>
+      </div>
+
+      <!-- Dietary -->
+      <div class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">Dietary</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <label class="flex items-center justify-center gap-1.5 border border-ink bg-light-surface rounded-md py-2.5 cursor-pointer">
+            <input type="checkbox" checked class="rounded text-light-primary focus:ring-0 border-ink">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Pure Veg</span>
+          </label>
+          <label class="flex items-center justify-center gap-1.5 border border-outline bg-light-surface rounded-md py-2.5 cursor-pointer">
+            <input type="checkbox" class="rounded text-light-primary focus:ring-0 border-ink">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Egg</span>
+          </label>
+          <label class="flex items-center justify-center gap-1.5 border border-outline bg-light-surface rounded-md py-2.5 cursor-pointer">
+            <input type="checkbox" class="rounded text-light-primary focus:ring-0 border-ink">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Non-Veg</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Bottom Actions -->
+      <footer class="flex items-center gap-gutter-sm pt-gutter-sm">
+        <button type="button" class="flex-1 bg-light-surface text-light-on-surface border border-outline font-label text-label-lg py-3.5 rounded-md">
+          <span data-design-text-token="label-lg">Reset</span>
+        </button>
+        <button type="button" class="flex-[2] bg-light-primary text-light-on-primary font-label text-label-lg py-3.5 rounded-md">
+          <span data-design-text-token="label-lg">Apply</span>
+        </button>
+      </footer>
+    </section>
+  </main>
+
+
+</body></html>

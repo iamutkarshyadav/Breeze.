@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>23. Quick Category Jump — Breeze.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted': '#52525B',
+        'outline': '#E5E2DA',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'light-primary': '#FF5500',
+        'light-on-primary': '#111111',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-tint': '#ECFDF5',
+        'light-tertiary': '#FFC700',
+        'light-on-tertiary': '#111111',
+        'light-surface': '#F8F6F1',
+        'light-on-surface': '#111111',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'header-h': '56px',
+        'bottom-nav-h': '64px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'price': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['44px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'price-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-ink/40 text-light-on-surface font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col justify-end" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <section class="bg-light-surface-container border-t border-outline rounded-t-xl px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between pb-gutter-md border-b border-outline">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted">Asha Tiffin House</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Jump to section</h1>
+        </div>
+        <button type="button" aria-label="Close" class="w-9 h-9 rounded-full border border-outline inline-flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </header>
+
+      <nav class="divide-y divide-outline">
+        <a href="#recommended" class="py-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-secondary font-bold">Recommended</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums bg-light-surface border border-outline px-2.5 py-0.5 rounded-full text-light-on-surface">6</span>
+        </a>
+        <a href="#dosas" class="py-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Crispy Dosas</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums bg-light-surface border border-outline px-2.5 py-0.5 rounded-full text-light-on-surface">11</span>
+        </a>
+        <a href="#idli-vada" class="py-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Idli &amp; Vada</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums bg-light-surface border border-outline px-2.5 py-0.5 rounded-full text-light-on-surface">8</span>
+        </a>
+        <a href="#rice-baths" class="py-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rice Baths &amp; Meals</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums bg-light-surface border border-outline px-2.5 py-0.5 rounded-full text-light-on-surface">5</span>
+        </a>
+        <a href="#filter-coffee" class="py-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Filter Coffee &amp; Tea</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums bg-light-surface border border-outline px-2.5 py-0.5 rounded-full text-light-on-surface">4</span>
+        </a>
+        <a href="#sweets" class="py-gutter-md flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Tiffin Sweets</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums bg-light-surface border border-outline px-2.5 py-0.5 rounded-full text-light-on-surface">3</span>
+        </a>
+      </nav>
+    </section>
+  </main>
+
+
+</body></html>

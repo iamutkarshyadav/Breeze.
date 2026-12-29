@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Map Pin-Drop Unserviceable — Breeze.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted': '#52525B',
+        'outline': '#E5E2DA',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'light-primary': '#FF5500',
+        'light-on-primary': '#111111',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-tint': '#ECFDF5',
+        'light-tertiary': '#FFC700',
+        'light-on-tertiary': '#111111',
+        'light-surface': '#F8F6F1',
+        'light-on-surface': '#111111',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'header-h': '56px',
+        'bottom-nav-h': '64px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'price': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['44px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'price-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] w-full max-w-[390px] mx-auto overflow-hidden flex flex-col justify-between bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <img src="images/image_1.png" alt="Out-of-zone city map" class="absolute inset-0 w-full h-full object-cover opacity-80">
+
+    <!-- Top Floating Search Bar + Locate Me -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg flex items-center gap-gutter-sm">
+      <label class="flex-1 flex items-center gap-2 bg-light-surface-container border border-outline rounded-full px-4 h-12">
+        <span class="sr-only">Search street, area, or landmark</span>
+        <span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">search</span>
+        <input type="search" placeholder="Search street, area, or landmark" class="w-full bg-transparent border-0 p-0 text-body-md text-light-on-surface placeholder:text-muted focus:ring-0">
+      </label>
+      <button type="button" aria-label="Locate Me" class="w-12 h-12 rounded-full bg-light-surface-container border border-outline inline-flex items-center justify-center text-light-on-surface shrink-0">
+        <span class="material-symbols-outlined text-[20px]">my_location</span>
+      </button>
+    </header>
+
+    <!-- Fixed Center Drop-Pin -->
+    <div class="relative z-10 flex flex-col items-center justify-center pointer-events-none my-auto">
+      <div class="bg-ink text-on-ink px-3 py-1 rounded-sm mb-2">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Outside zone</span>
+      </div>
+      <div class="w-10 h-10 rounded-full bg-light-surface-container border-2 border-ink flex items-center justify-center">
+        <span class="material-symbols-outlined text-[22px] text-ink" style="font-variation-settings: &#39;FILL&#39; 1;">location_off</span>
+      </div>
+      <div class="w-0.5 h-3 bg-ink"></div>
+    </div>
+
+    <!-- Unserviceable Bottom Sheet -->
+    <section class="relative z-10 bg-light-surface-container border-t border-outline rounded-t-xl px-page-margin pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md">
+      <div>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Not in this neighborhood yet.</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">Drop your number or email and we will ping you the day we open here.</p>
+      </div>
+      <label class="flex flex-col gap-1.5">
+        <span class="sr-only">Phone or email</span>
+        <input type="text" placeholder="Phone number or email" class="w-full bg-light-surface border border-outline rounded-md px-3.5 py-3 text-body-md text-light-on-surface placeholder:text-muted focus:border-ink focus:ring-0">
+      </label>
+      <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full bg-ink text-on-ink font-label text-label-lg py-3.5 rounded-md">
+        <span data-design-text-token="label-lg">Ping me when you land</span>
+      </button>
+    </section>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>39. Account &amp; Savings Hub — Breeze.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted': '#52525B',
+        'outline': '#E5E2DA',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'light-primary': '#FF5500',
+        'light-on-primary': '#111111',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-tint': '#ECFDF5',
+        'light-tertiary': '#FFC700',
+        'light-on-tertiary': '#111111',
+        'light-surface': '#F8F6F1',
+        'light-on-surface': '#111111',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'header-h': '56px',
+        'bottom-nav-h': '64px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'price': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['44px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'price-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col pb-bottom-nav-h" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-30 h-header-h bg-light-surface-container border-b border-outline px-page-margin flex items-center justify-between">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Account</h1>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-variant">+91 98450 12345</span>
+    </header>
+
+    <main class="px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Hero Savings Stat Card -->
+      <section class="bg-light-secondary-tint border border-light-secondary/30 rounded-xl p-gutter-xl flex flex-col gap-1">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">TOTAL SAVED WITH BREEZE</span>
+        <p data-design-text-token="display-xl-mobile" class="font-display text-display-xl-mobile tabular-nums text-light-secondary">₹1,420 saved</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Across 14 orders with zero platform tax or bag charges.</p>
+      </section>
+
+      <!-- Account Menu List -->
+      <section class="bg-light-surface-container border border-outline rounded-lg divide-y divide-outline px-gutter-md">
+        <a href="#addresses" class="py-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface">location_on</span>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Saved Addresses</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Home · Indiranagar</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-muted">chevron_right</span>
+        </a>
+
+        <a href="#payments" class="py-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface">account_balance_wallet</span>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">UPI &amp; Payment Methods</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Google Pay linked</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-muted">chevron_right</span>
+        </a>
+
+        <a href="#invoices" class="py-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface">receipt_long</span>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Past Orders &amp; Invoices</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">14 delivered orders</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-muted">chevron_right</span>
+        </a>
+
+        <a href="#help" class="py-gutter-md flex items-center justify-between">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface">support_agent</span>
+            <div>
+              <p data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Help &amp; Support</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Order issues and refunds</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-muted">chevron_right</span>
+        </a>
+      </section>
+
+      <button type="button" class="w-full bg-light-surface-container border border-outline text-light-on-surface font-label text-label-lg py-3 rounded-md">
+        <span data-design-text-token="label-lg">Sign Out</span>
+      </button>
+    </main>
+
+    <!-- Identical 64px 4-Tab Bottom Bar (Account Active) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] h-bottom-nav-h bg-light-surface-container border-t border-outline grid grid-cols-4 z-40">
+      <a href="#home" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#under99" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">local_offer</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Under ₹99</span>
+      </a>
+      <a href="#again" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Again</span>
+      </a>
+      <a href="#account" class="flex flex-col items-center justify-center gap-0.5 text-light-primary border-t-2 border-light-primary">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold text-light-on-surface">Account</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

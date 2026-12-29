@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07. Home Feed Craving Deck — Breeze.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'muted': '#52525B',
+        'outline': '#E5E2DA',
+        'ink': '#111111',
+        'on-ink': '#FFFFFF',
+        'light-primary': '#FF5500',
+        'light-on-primary': '#111111',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-tint': '#ECFDF5',
+        'light-tertiary': '#FFC700',
+        'light-on-tertiary': '#111111',
+        'light-surface': '#F8F6F1',
+        'light-on-surface': '#111111',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#3F3F46',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+        'header-h': '56px',
+        'bottom-nav-h': '64px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'price': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['44px', { lineHeight: '46px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '26px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-lg': ['28px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'price-md': ['16px', { lineHeight: '20px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'price-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '18px', letterSpacing: '0em', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0em', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0em', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.01em', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.01em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col pb-bottom-nav-h" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Identical 56px Sticky Top Header -->
+    <header class="sticky top-0 z-30 h-header-h bg-light-surface-container border-b border-outline px-page-margin flex items-center gap-gutter-sm">
+      <button type="button" class="flex items-center gap-1 shrink-0 text-light-on-surface">
+        <span data-design-text-token="title-sm" class="font-title text-title-sm">Indiranagar</span>
+        <span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+      </button>
+      <a href="#search" class="flex-1 flex items-center gap-2 bg-light-surface border border-outline rounded-full px-3 h-9 min-w-0">
+        <span class="material-symbols-outlined text-[16px] text-muted shrink-0">search</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-muted truncate">Search biryani, dosa, rolls</span>
+      </a>
+      <button type="button" class="px-2.5 py-1 border border-outline rounded-md text-light-on-surface shrink-0">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">VEG</span>
+      </button>
+    </header>
+
+    <main class="flex flex-col gap-gutter-xl pb-gutter-xl">
+      <!-- 3:4 Hero Stage: Swipeable Craving Deck -->
+      <section class="pt-gutter-md">
+        <div class="px-page-margin mb-gutter-sm">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Still awake? Hot rolls without night surge.</h1>
+        </div>
+        <div class="relative flex items-center justify-center px-page-margin overflow-hidden">
+          <!-- Left peeking card edge -->
+          <div aria-hidden="true" class="w-4 h-72 bg-light-surface-container border border-outline rounded-l-xl shrink-0 -mr-2"></div>
+
+          <!-- Center Active Deck Card -->
+          <article class="relative z-10 flex-1 aspect-[3/4] max-h-[380px] bg-light-surface-container border border-ink rounded-xl overflow-hidden flex flex-col">
+            <div class="relative flex-1 overflow-hidden">
+              <img src="images/image_1.png" alt="Double Egg Kathi Roll" class="w-full h-full object-cover">
+              <span data-design-text-token="label-sm" class="absolute top-3 left-3 bg-light-tertiary text-light-on-tertiary font-label text-label-sm px-2.5 py-1 rounded-sm -rotate-3 border border-ink">ZERO NIGHT SURGE</span>
+            </div>
+            <div class="p-gutter-lg bg-light-surface-container border-t border-outline flex items-center justify-between gap-gutter-md">
+              <div class="min-w-0">
+                <div class="flex items-baseline gap-2">
+                  <span data-design-text-token="price-md" class="font-price text-price-md tabular-nums text-light-secondary">₹89</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-muted line-through">₹175</span>
+                </div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Double Egg Kathi Roll</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Kathi Junction · 19 min</p>
+              </div>
+              <button type="button" aria-label="Add Double Egg Kathi Roll" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]">add</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Right peeking card edge -->
+          <div aria-hidden="true" class="w-4 h-72 bg-light-surface-container border border-outline rounded-r-xl shrink-0 -ml-2"></div>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm font-semibold text-center text-light-on-surface-variant mt-gutter-sm">Swipe to skip · Up to bag</p>
+      </section>
+
+      <!-- Perfected 2-Column Dish Grid -->
+      <section class="px-page-margin flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Hot Kitchens Open</h2>
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <article class="bg-light-surface-container border border-outline rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="relative aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="images/image_2.png" alt="Chicken Dum Biryani" class="w-full h-full object-cover">
+              <button type="button" aria-label="Add Chicken Dum Biryani" class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1 flex-1">
+              <div class="flex items-baseline gap-1.5">
+                <span data-design-text-token="price-md" class="font-price text-price-md tabular-nums text-light-secondary">₹99</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-muted line-through">₹210</span>
+              </div>
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface truncate">Chicken Dum Biryani</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-variant truncate">Nagarjuna Spice · Elsewhere ₹220</p>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container border border-outline rounded-lg overflow-hidden flex flex-col h-full">
+            <div class="relative aspect-[4/3] bg-light-surface overflow-hidden">
+              <img src="images/image_3.png" alt="Paneer Tikka Roll" class="w-full h-full object-cover">
+              <button type="button" aria-label="Add Paneer Tikka Roll" class="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+              </button>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-1 flex-1">
+              <div class="flex items-baseline gap-1.5">
+                <span data-design-text-token="price-md" class="font-price text-price-md tabular-nums text-light-secondary">₹79</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-muted line-through">₹165</span>
+              </div>
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface truncate">Paneer Tikka Roll</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums text-light-on-surface-variant truncate">Kathi Junction · Elsewhere ₹175</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Identical 64px 4-Tab Bottom Bar -->
+    <nav aria-label="Primary" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] h-bottom-nav-h z-30 bg-light-surface-container border-t border-outline grid grid-cols-4 items-center">
+      <a href="#home" class="h-full flex flex-col items-center justify-center gap-0.5 text-light-primary border-t-2 border-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-bold text-light-on-surface">Home</span>
+      </a>
+      <a href="#under99" class="h-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">sell</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Under ₹99</span>
+      </a>
+      <a href="#again" class="h-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">replay</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Again</span>
+      </a>
+      <a href="#account" class="h-full flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Account</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>
